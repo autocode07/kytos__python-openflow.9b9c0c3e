@@ -30,7 +30,8 @@ class PAD(base.GenericType):
         return "{}({})".format(self.__class__.__name__, self._size)
 
     def __str__(self):
-        return str(self._size)
+        """TODO: Implement this function"""
+        return "PAD({} bytes)".format(self._size)
 
     def __set__(self, instance, value):
         # TODO: Check if value is of the same class
