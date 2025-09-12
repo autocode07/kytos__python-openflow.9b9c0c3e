@@ -229,7 +229,7 @@ class FixedTypeList(list, base.GenericStruct):
         else:
             size = 0
             for item in self:
-                size += item.get_size()
+                pass
             return size
 
     def pack(self):
