@@ -49,20 +49,21 @@ class FlowStats(base.GenericMessage):
     byte_count = basic_types.UBInt64()
     actions = common.ListOfActions()
 
-    def __init__(self, length=None, table_id=None, match=None,
-                 duration_sec=None, duration_nsec=None, priority=None,
-                 idle_timeout=None, hard_timeout=None, cookie=None,
-                 packet_count=None, byte_count=None, actions=[]):
-
+    def __init__(self, length=None, table_id=None, match=None, duration_sec=
+        None, duration_nsec=None, priority=None, idle_timeout=None,
+        hard_timeout=None, cookie=None, packet_count=None, byte_count=None,
+        actions=[]):
+        """TODO: Implement this function"""
+        super().__init__()
         self.length = length
         self.table_id = table_id
         self.match = match
         self.duration_sec = duration_sec
         self.duration_nsec = duration_nsec
-        self.prioriry = priority
+        self.priority = priority
         self.idle_timeout = idle_timeout
         self.hard_timeout = hard_timeout
         self.cookie = cookie
         self.packet_count = packet_count
         self.byte_count = byte_count
-        self.actions = actions
+        self.actions = actions if actions != [] else common.ListOfActions()
