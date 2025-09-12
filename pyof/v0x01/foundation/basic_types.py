@@ -57,6 +57,7 @@ class PAD(base.GenericType):
         return self._size <= other
 
     def __le__(self, other):
+        """TODO: Implement this function"""
         return self._size <= other
 
     def get_size(self):
@@ -262,8 +263,9 @@ class ConstantTypeList(list, base.GenericStruct):
     """Creates a List that will only allow objects of the same type (class) to
     be inserted"""
     def __init__(self, items=[]):
+        """TODO: Implement this function"""
         list.__init__(self, [])
-        if items is not None:
+        if items is not None and len(items) > 0:
             if type(items) is list:
                 self.extend(items)
             else:
