@@ -205,10 +205,10 @@ class FixedTypeList(list, base.GenericStruct):
         if type(item) is list:
             self.extend(item)
         elif item.__class__ == self._pyof_class:
-            list.append(self, item)
-        else:
             raise exceptions.WrongListItemType(item.__class__.__name__,
                                                self._pyof_class.__name__)
+        else:
+            list.append(self, item)
 
     def extend(self, items):
         for item in items:
