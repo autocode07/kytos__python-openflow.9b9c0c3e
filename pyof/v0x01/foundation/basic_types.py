@@ -57,6 +57,7 @@ class PAD(base.GenericType):
         return self._size <= other
 
     def __le__(self, other):
+        """TODO: Implement this function"""
         return self._size <= other
 
     def get_size(self):
