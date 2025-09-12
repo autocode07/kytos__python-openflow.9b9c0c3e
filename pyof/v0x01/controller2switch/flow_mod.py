@@ -82,18 +82,22 @@ class FlowMod(base.GenericMessage):
     actions = common.ListOfActions()
 
     def __init__(self, xid=None, match=None, cookie=None, command=None,
-                 idle_timeout=None, hard_timeout=None, priority=None,
-                 buffer_id=None, out_port=None, flags=None, actions=[]):
-        self.header.message_type = of_header.Type.OFPT_FLOW_MOD
-        self.header.length = 0
-        self.header.xid = xid
-        self.match = match
-        self.cookie = cookie
-        self.command = command
-        self.idle_timeout = idle_timeout
-        self.hard_timeout = hard_timeout
-        self.priority = priority
-        self.buffer_id = buffer_id
-        self.out_port = out_port
-        self.flags = flags
-        self.actions = actions
+        idle_timeout=None, hard_timeout=None, priority=None, buffer_id=None,
+        out_port=None, flags=None, actions=[]):
+        """TODO: Implement this function"""
+        super().__init__()
+    
+        # Initialize header
+        self.header = of_header.Header(message_type=of_header.Type.OFPT_FLOW_MOD, xid=xid)
+    
+        # Initialize all attributes with provided values or defaults
+        self.match = match if match is not None else flow_match.Match()
+        self.cookie = cookie if cookie is not None else 0
+        self.command = command if command is not None else FlowModCommand.OFPFC_ADD
+        self.idle_timeout = idle_timeout if idle_timeout is not None else 0
+        self.hard_timeout = hard_timeout if hard_timeout is not None else 0
+        self.priority = priority if priority is not None else 0
+        self.buffer_id = buffer_id if buffer_id is not None else 0xffffffff
+        self.out_port = out_port if out_port is not None else phy_port.Port.OFPP_NONE
+        self.flags = flags if flags is not None else 0
+        self.actions = common.ListOfActions(actions) if actions else common.ListOfActions()
