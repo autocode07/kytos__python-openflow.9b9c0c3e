@@ -225,7 +225,7 @@ class FixedTypeList(list, base.GenericStruct):
         if len(self) == 0:
             return 0
         elif issubclass(self._pyof_class, base.GenericType):
-            return len(self) * self._pyof_class().get_size()
+            return self._pyof_class().get_size() * len(self)
         else:
             size = 0
             for item in self:
