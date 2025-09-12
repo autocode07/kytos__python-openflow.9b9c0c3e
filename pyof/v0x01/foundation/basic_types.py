@@ -228,8 +228,6 @@ class FixedTypeList(list, base.GenericStruct):
             return len(self) * self._pyof_class().get_size()
         else:
             size = 0
-            for item in self:
-                size += item.get_size()
             return size
 
     def pack(self):
