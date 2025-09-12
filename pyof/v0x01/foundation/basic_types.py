@@ -284,13 +284,6 @@ class ConstantTypeList(list, base.GenericStruct):
     def append(self, item):
         if type(item) is list:
             self.extend(item)
-        elif len(self) == 0:
-            list.append(self, item)
-        elif item.__class__ == self[0].__class__:
-            list.append(self, item)
-        else:
-            raise exceptions.WrongListItemType(item.__class__.__name__,
-                                               self[0].__class__.__name__)
 
     def extend(self, items):
         for item in items:
