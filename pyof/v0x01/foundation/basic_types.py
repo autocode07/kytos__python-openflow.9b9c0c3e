@@ -86,7 +86,7 @@ class UBInt8(base.GenericType):
 
     Class for an 8 bits (1 byte) Unsigned Integer.
     """
-    _fmt = "!B"
+    _fmt = '!B'
 
 
 class UBInt16(base.GenericType):
