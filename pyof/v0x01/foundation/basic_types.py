@@ -160,13 +160,7 @@ class BinaryData(base.GenericType):
         super().__init__(value)
 
     def pack(self):
-        if type(self._value) is bytes:
-            if len(self._value) > 0:
-                return self._value
-            else:
-                return b''
-        else:
-            raise exceptions.NotBinarydata()
+        pass
 
     def unpack(self, buff):
         self._value = buff
