@@ -312,7 +312,7 @@ class ConstantTypeList(list, base.GenericStruct):
         elif issubclass(self[0].__class__, base.GenericType):
             # If the type of the elements is GenericType, then returns the
             # length of the list multiplied by the size of the GenericType.
-            return len(self) * self[0].__class__().get_size()
+            return self[0].__class__().get_size() * len(self)
         else:
             # Otherwise iter over the list accumulating the sizes.
             size = 0
