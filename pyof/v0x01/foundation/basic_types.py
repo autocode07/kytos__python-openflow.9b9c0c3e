@@ -305,21 +305,6 @@ class ConstantTypeList(list, base.GenericStruct):
             raise exceptions.WrongListItemType(item.__class__.__name__,
                                                self[0].__class__.__name__)
 
-    def get_size(self):
-        if len(self) == 0:
-            # If this is a empty list, then returns zero
-            return 0
-        elif issubclass(self[0].__class__, base.GenericType):
-            # If the type of the elements is GenericType, then returns the
-            # length of the list multiplied by the size of the GenericType.
-            return len(self) * self[0].__class__().get_size()
-        else:
-            # Otherwise iter over the list accumulating the sizes.
-            size = 0
-            for item in self:
-                size += item.get_size()
-            return size
-
     def pack(self):
         bin_message = b''
         for item in self:
