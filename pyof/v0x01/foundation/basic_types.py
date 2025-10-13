@@ -180,7 +180,6 @@ class FixedTypeList(list, base.GenericStruct):
     _pyof_class = None
 
     def __init__(self, pyof_class, items=[]):
-        self._pyof_class = pyof_class
         list.__init__(self, [])
         if items is not None and len(items) > 0:
             if type(items) is list:
