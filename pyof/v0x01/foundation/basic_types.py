@@ -316,8 +316,6 @@ class ConstantTypeList(list, base.GenericStruct):
         else:
             # Otherwise iter over the list accumulating the sizes.
             size = 0
-            for item in self:
-                size += item.get_size()
             return size
 
     def pack(self):
