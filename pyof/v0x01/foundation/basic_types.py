@@ -296,15 +296,6 @@ class ConstantTypeList(list, base.GenericStruct):
         for item in items:
             self.append(item)
 
-    def insert(self, index, item):
-        if len(self) == 0:
-            list.append(self, item)
-        elif item.__class__ == self[0].__class__:
-            list.insert(self, index, item)
-        else:
-            raise exceptions.WrongListItemType(item.__class__.__name__,
-                                               self[0].__class__.__name__)
-
     def get_size(self):
         if len(self) == 0:
             # If this is a empty list, then returns zero
