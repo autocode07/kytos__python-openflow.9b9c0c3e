@@ -274,8 +274,8 @@ class ConstantTypeList(list, base.GenericStruct):
 
         This can be used to generate an object that has the
         same content of the current object"""
-        return "{}({})".format(self.__class__.__name__,
-                               self)
+        """TODO: Implement this function"""
+        pass
 
     def __str__(self):
         """Human-readable object representantion"""
