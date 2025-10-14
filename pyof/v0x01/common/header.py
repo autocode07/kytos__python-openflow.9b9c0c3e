@@ -72,7 +72,12 @@ class Header(base.GenericStruct):
     xid = basic_types.UBInt32()
 
     def __init__(self, message_type=None, xid=None, length=None):
-        self.version = base.OFP_VERSION
-        self.message_type = message_type
-        self.length = length
-        self.xid = xid
+        """TODO: Implement this function"""
+        super().__init__()
+        self.version = 1  # OpenFlow version 1.0
+        if message_type is not None:
+            self.message_type = message_type
+        if xid is not None:
+            self.xid = xid
+        if length is not None:
+            self.length = length
