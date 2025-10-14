@@ -169,6 +169,7 @@ class BinaryData(base.GenericType):
             raise exceptions.NotBinarydata()
 
     def unpack(self, buff):
+        """TODO: Implement this function"""
         self._value = buff
 
     def get_size(self):
