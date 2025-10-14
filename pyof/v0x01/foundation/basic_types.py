@@ -274,8 +274,22 @@ class ConstantTypeList(list, base.GenericStruct):
 
         This can be used to generate an object that has the
         same content of the current object"""
-        return "{}({})".format(self.__class__.__name__,
-                               self)
+        # Get the class name
+        class_name = self.__class__.__name__
+    
+        # Get all attributes that don't start with underscore (public attributes)
+        attrs = []
+        for key, value in self.__dict__.items():
+            if not key.startswith('_'):
+                if isinstance(value, str):
+                    attrs.append(f"{key}='{value}'")
+                else:
+                    attrs.append(f"{key}={value}")
+    
+        # Join attributes with commas
+        attrs_str = ', '.join(attrs)
+    
+        return f"{class_name}({attrs_str})"
 
     def __str__(self):
         """Human-readable object representantion"""
